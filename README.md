@@ -22,14 +22,17 @@ Customers shop and book repairs. Technicians and branch leaders run the day. Own
 | **Products** | **Bookings** |
 | ![Products](docs/screenshots/web-03-products.jpg) | ![Bookings](docs/screenshots/web-04-bookings.jpg) |
 
-**Mobile app**
+**Mobile app: customer**
 
-| Customer home | Admin dashboard |
-|---|---|
-| <img src="docs/screenshots/mobile-01-customer-home.jpg" width="300" alt="Customer home"> | <img src="docs/screenshots/mobile-02-admin-dashboard.jpg" width="300" alt="Admin dashboard"> |
-| **Admin tasks** | **Admin branches** |
-| <img src="docs/screenshots/mobile-03-admin-tasks.jpg" width="300" alt="Admin tasks"> | <img src="docs/screenshots/mobile-04-admin-branches.jpg" width="300" alt="Admin branches"> |
+| Home | Shop | Book a service | Account |
+|---|---|---|---|
+| <img src="docs/screenshots/mobile-01-customer-home.jpg" width="190" alt="Customer home"> | <img src="docs/screenshots/mobile-05-customer-shop.jpg" width="190" alt="Shop"> | <img src="docs/screenshots/mobile-06-customer-services.jpg" width="190" alt="Book a service"> | <img src="docs/screenshots/mobile-07-customer-account.jpg" width="190" alt="Account"> |
 
+**Mobile app: technician and admin**
+
+| Technician attendance | Admin dashboard | Admin tasks | Admin branches |
+|---|---|---|---|
+| <img src="docs/screenshots/mobile-08-technician-attendance.jpg" width="190" alt="Technician attendance"> | <img src="docs/screenshots/mobile-02-admin-dashboard.jpg" width="190" alt="Admin dashboard"> | <img src="docs/screenshots/mobile-03-admin-tasks.jpg" width="190" alt="Admin tasks"> | <img src="docs/screenshots/mobile-04-admin-branches.jpg" width="190" alt="Admin branches"> |
 
 ## What it does
 
