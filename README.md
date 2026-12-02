@@ -101,7 +101,7 @@ If you run several branches that sell and repair devices (mobile, laptop, CCTV, 
 |---|---|
 | Email | [ahmarbehroz30@gmail.com](mailto:ahmarbehroz30@gmail.com) |
 | LinkedIn | [linkedin.com/in/ahmarbehroz30](https://www.linkedin.com/in/ahmar-behroz30/) |
-| GitHub | [@ahmarbehroz30-spec](https://github.com/ahmarbehroz30-spec) |
+| GitHub | [@ahmarbehroz30](https://github.com/ahmarbehroz30) |
 
 ---
 
