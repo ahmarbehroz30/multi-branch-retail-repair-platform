@@ -91,7 +91,6 @@ If you run several branches that sell and repair devices (mobile, laptop, CCTV, 
 | | |
 |---|---|
 | Email | [ahmarbehroz30@gmail.com](mailto:ahmarbehroz30@gmail.com) |
-| WhatsApp | [+92 316 1198977](https://wa.me/923161198977) |
 | LinkedIn | [linkedin.com/in/ahmarbehroz30](https://www.linkedin.com/in/ahmar-behroz30/) |
 | GitHub | [@ahmarbehroz30-spec](https://github.com/ahmarbehroz30-spec) |
 
