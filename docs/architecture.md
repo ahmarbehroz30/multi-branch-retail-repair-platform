@@ -7,39 +7,7 @@ One Supabase project serves two clients:
 - **Mobile app** (Expo / React Native): one binary for customers, technicians, branch leaders and admins. The signed-in role decides which screens appear.
 - **Web admin console** (Vite + React): admin only. Any other role is signed out with an access-denied message.
 
-```mermaid
-flowchart TB
-  subgraph mobilegrp["Mobile app - one binary"]
-    guest["Guest or customer"]
-    tech["Technician"]
-    leader["Branch leader"]
-    admin["Admin"]
-  end
-  web["Web admin console"]
-  subgraph data["Supabase"]
-    auth["Auth"]
-    db["Postgres - tables, RLS, SQL functions"]
-    realtime["Realtime"]
-    storage["Storage"]
-    edge["Edge Functions"]
-  end
-  guest --> auth
-  tech --> auth
-  leader --> auth
-  admin --> auth
-  web --> auth
-  guest -->|"reads via RLS, writes via SQL functions"| db
-  tech -->|"reads via RLS, writes via SQL functions"| db
-  leader -->|"reads via RLS, writes via SQL functions"| db
-  admin -->|"reads via RLS, writes via SQL functions"| db
-  web -->|"reads via RLS, writes via SQL functions"| db
-  db --> realtime
-  realtime --> web
-  realtime --> mobilegrp
-  mobilegrp --> storage
-  web --> storage
-  edge --> mobilegrp
-```
+![Architecture diagram](architecture.svg)
 
 ## Roles and permissions
 

@@ -52,30 +52,7 @@ Customers shop and book repairs. Technicians and branch leaders run the day. Own
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph clients["Clients"]
-    mobile["Mobile app - Expo and React Native - customer, technician, branch leader, admin"]
-    web["Web admin console - Vite, React, Tailwind"]
-  end
-  subgraph backend["Supabase"]
-    auth["Auth"]
-    db["Postgres - RLS and SQL functions"]
-    realtime["Realtime"]
-    storage["Storage"]
-    edge["Edge Functions"]
-  end
-  mobile --> auth
-  web --> auth
-  mobile -->|"RPC and row-level security"| db
-  web -->|"RPC and row-level security"| db
-  db --> realtime
-  realtime -->|"live updates"| web
-  realtime -->|"live updates"| mobile
-  mobile --> storage
-  web --> storage
-  edge -->|"SMS and notifications"| mobile
-```
+![Architecture diagram](docs/architecture.svg)
 
 More detail: [docs/architecture.md](docs/architecture.md).
 

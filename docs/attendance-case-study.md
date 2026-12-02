@@ -14,23 +14,11 @@ Let technicians and branch leaders check in and out from their phones, so the br
 
 ## How a tap works
 
-```mermaid
-sequenceDiagram
-  participant P as Phone
-  participant Q as Offline queue
-  participant S as Server (SQL function)
-  P->>P: Read GPS once (10 s limit, no stale position)
-  P->>P: Check distance to cached branch centre
-  alt outside area or no location
-    P->>P: Ask for a short reason
-  end
-  P->>S: Check in (client event id, time, location, reason)
-  alt no network
-    P->>Q: Save tap with owner and event id
-    Q-->>S: Replay when online, oldest first
-  end
-  S-->>P: Saved, or already saved (same event id)
-```
+1. The phone reads GPS once (10 second limit, no stale position).
+2. It checks the distance to the cached branch centre. If the person is outside the area or has no location, the app asks for a short reason.
+3. It sends the check-in to a server SQL function with a client event id, the time, the location and the reason.
+4. If there is no network, the tap is saved in the offline queue with its owner and event id, and replayed oldest first when the phone is online again.
+5. The server answers "saved", or "already saved" if the same event id arrives twice, so retries are safe.
 
 ## Offline queue rules
 
