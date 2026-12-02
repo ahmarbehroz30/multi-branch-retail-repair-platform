@@ -9,31 +9,36 @@ One Supabase project serves two clients:
 
 ```mermaid
 flowchart TB
-  subgraph Mobile["Mobile app (one binary)"]
-    direction LR
-    G["Guest / Customer"]
-    T["Technician"]
-    L["Branch leader"]
-    AD["Admin"]
+  subgraph mobilegrp["Mobile app - one binary"]
+    guest["Guest or customer"]
+    tech["Technician"]
+    leader["Branch leader"]
+    admin["Admin"]
   end
-  Web["Web admin console"]
-  subgraph Data["Supabase"]
-    Auth["Auth"]
-    DB[("Postgres<br/>tables + RLS<br/>SQL functions")]
-    RT["Realtime"]
-    ST["Storage"]
-    EF["Edge Functions"]
+  web["Web admin console"]
+  subgraph data["Supabase"]
+    auth["Auth"]
+    db["Postgres - tables, RLS, SQL functions"]
+    realtime["Realtime"]
+    storage["Storage"]
+    edge["Edge Functions"]
   end
-  Mobile --> Auth
-  Web --> Auth
-  Mobile -->|"reads: RLS<br/>writes: SQL functions"| DB
-  Web -->|"reads: RLS<br/>writes: SQL functions"| DB
-  DB --> RT
-  RT --> Mobile
-  RT --> Web
-  Mobile --> ST
-  Web --> ST
-  EF --> Mobile
+  guest --> auth
+  tech --> auth
+  leader --> auth
+  admin --> auth
+  web --> auth
+  guest -->|"reads via RLS, writes via SQL functions"| db
+  tech -->|"reads via RLS, writes via SQL functions"| db
+  leader -->|"reads via RLS, writes via SQL functions"| db
+  admin -->|"reads via RLS, writes via SQL functions"| db
+  web -->|"reads via RLS, writes via SQL functions"| db
+  db --> realtime
+  realtime --> web
+  realtime --> mobilegrp
+  mobilegrp --> storage
+  web --> storage
+  edge --> mobilegrp
 ```
 
 ## Roles and permissions

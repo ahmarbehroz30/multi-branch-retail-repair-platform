@@ -60,27 +60,27 @@ Mobile app (customer and admin views):
 
 ```mermaid
 flowchart LR
-  subgraph Clients
-    M["Mobile app<br/>Expo / React Native<br/>customer, technician, branch leader, admin"]
-    W["Web admin console<br/>Vite + React + Tailwind"]
+  subgraph clients["Clients"]
+    mobile["Mobile app - Expo and React Native - customer, technician, branch leader, admin"]
+    web["Web admin console - Vite, React, Tailwind"]
   end
-  subgraph Supabase
-    A["Auth"]
-    P[("Postgres<br/>RLS + SQL functions")]
-    R["Realtime"]
-    S["Storage"]
-    E["Edge Functions"]
+  subgraph backend["Supabase"]
+    auth["Auth"]
+    db["Postgres - RLS and SQL functions"]
+    realtime["Realtime"]
+    storage["Storage"]
+    edge["Edge Functions"]
   end
-  M --> A
-  W --> A
-  M -->|"RPC + row-level security"| P
-  W -->|"RPC + row-level security"| P
-  P --> R
-  R -->|"live updates"| W
-  R -->|"live updates"| M
-  M --> S
-  W --> S
-  E -->|"SMS / notifications"| M
+  mobile --> auth
+  web --> auth
+  mobile -->|"RPC and row-level security"| db
+  web -->|"RPC and row-level security"| db
+  db --> realtime
+  realtime -->|"live updates"| web
+  realtime -->|"live updates"| mobile
+  mobile --> storage
+  web --> storage
+  edge -->|"SMS and notifications"| mobile
 ```
 
 More detail: [docs/architecture.md](docs/architecture.md).
