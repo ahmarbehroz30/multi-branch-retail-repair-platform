@@ -28,11 +28,17 @@ Customers shop and book repairs. Technicians and branch leaders run the day. Own
 |---|---|---|---|
 | <img src="docs/screenshots/mobile-01-customer-home.jpg" width="190" alt="Customer home"> | <img src="docs/screenshots/mobile-05-customer-shop.jpg" width="190" alt="Shop"> | <img src="docs/screenshots/mobile-06-customer-services.jpg" width="190" alt="Book a service"> | <img src="docs/screenshots/mobile-07-customer-account.jpg" width="190" alt="Account"> |
 
-**Mobile app: technician and admin**
+**Mobile app: technician and branch leader**
 
-| Technician attendance | Admin dashboard | Admin tasks | Admin branches |
-|---|---|---|---|
-| <img src="docs/screenshots/mobile-08-technician-attendance.jpg" width="190" alt="Technician attendance"> | <img src="docs/screenshots/mobile-02-admin-dashboard.jpg" width="190" alt="Admin dashboard"> | <img src="docs/screenshots/mobile-03-admin-tasks.jpg" width="190" alt="Admin tasks"> | <img src="docs/screenshots/mobile-04-admin-branches.jpg" width="190" alt="Admin branches"> |
+| Technician attendance | Leader home | Leader tools |
+|---|---|---|
+| <img src="docs/screenshots/mobile-08-technician-attendance.jpg" width="190" alt="Technician attendance"> | <img src="docs/screenshots/mobile-09-leader-home.jpg" width="190" alt="Branch leader home"> | <img src="docs/screenshots/mobile-10-leader-menu.jpg" width="190" alt="Branch leader tools"> |
+
+**Mobile app: admin**
+
+| Dashboard | Tasks | Branches |
+|---|---|---|
+| <img src="docs/screenshots/mobile-02-admin-dashboard.jpg" width="190" alt="Admin dashboard"> | <img src="docs/screenshots/mobile-03-admin-tasks.jpg" width="190" alt="Admin tasks"> | <img src="docs/screenshots/mobile-04-admin-branches.jpg" width="190" alt="Admin branches"> |
 
 ## What it does
 
