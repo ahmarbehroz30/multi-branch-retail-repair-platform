@@ -1,0 +1,15 @@
+{
+  "slug": "multi-branch-retail-repair-platform",
+  "title": "Multi-Branch Retail & Repair Platform",
+  "github_account": "ahmarbehroz30-spec",
+  "repo_name": "multi-branch-retail-repair-platform",
+  "source_visibility": "private",
+  "last_synced": "2026-12-02",
+  "last_synced_source_commit": "09dda35b",
+  "screenshots": [
+    "web-01-dashboard", "web-02-orders", "web-03-products", "web-04-bookings", "web-05-tasks",
+    "mobile-01-customer-home", "mobile-02-admin-dashboard", "mobile-03-admin-tasks", "mobile-04-admin-branches"
+  ],
+  "demo_url": "https://at-app-web-admin-dashboard.netlify.app/",
+  "todo": ["mobile screenshots for technician, leader, customer-logged-in", "optional short GIF", "repo description, topics, social preview, pin on profile"]
+}
