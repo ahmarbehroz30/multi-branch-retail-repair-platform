@@ -10,11 +10,11 @@ Customers shop and book repairs. Technicians and branch leaders run the day. Own
 ![Supabase](https://img.shields.io/badge/Backend-Supabase%20%2F%20Postgres-3ECF8E?logo=supabase)
 ![Tests](https://img.shields.io/badge/automated%20tests-2%2C400%2B-brightgreen)
 
-> **About this repository.** This is the public showcase of a private, production-grade project: screenshots, architecture, engineering notes and selected code samples. The full source code is private. See [For hiring managers](#for-hiring-managers) and [For shop owners](#for-shop-owners-and-businesses).
+> **About this repository.** This is the public showcase of a private project: screenshots, architecture, engineering notes and selected code samples. The full source code is private. See [For hiring managers](#for-hiring-managers) and [For shop owners](#for-shop-owners-and-businesses).
 
 ## Screenshots
 
-Web admin console (live demo data):
+**Web admin console**
 
 | Dashboard | Orders |
 |---|---|
@@ -22,11 +22,7 @@ Web admin console (live demo data):
 | **Products** | **Bookings** |
 | ![Products](docs/screenshots/web-03-products.jpg) | ![Bookings](docs/screenshots/web-04-bookings.jpg) |
 
-**Tasks**
-
-![Tasks](docs/screenshots/web-05-tasks.jpg)
-
-Mobile app (customer and admin views):
+**Mobile app**
 
 | Customer home | Admin dashboard |
 |---|---|
@@ -34,8 +30,6 @@ Mobile app (customer and admin views):
 | **Admin tasks** | **Admin branches** |
 | <img src="docs/screenshots/mobile-03-admin-tasks.jpg" width="300" alt="Admin tasks"> | <img src="docs/screenshots/mobile-04-admin-branches.jpg" width="300" alt="Admin branches"> |
 
-
----
 
 ## What it does
 
@@ -97,37 +91,21 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 ## Engineering highlights
 
-- **Security first.** Every table has row-level security. Sensitive actions are SQL functions that check the caller's role on the server, so the apps can never write protected data directly. Branch leaders see only their own branch, and only distances and flags for attendance, never raw coordinates. See [docs/security-model.md](docs/security-model.md).
-- **Safe database changes.** 130+ SQL migrations. Each one ships with a pre-flight check, a self-rolling-back verify script that must print `RESULT: ALL PASS`, and a read-only post-check. 100+ such scripts live next to the code.
-- **Business rules in pure, tested code.** Money, points, order status, attendance and permissions live in small functions with no framework imports, so they are easy to test (2,400+ automated tests) and the same files are shared byte-for-byte between mobile and web.
-- **Works with bad networks.** An offline queue replays taps in the right order, with an idempotency key, and only for the person who made them. See [docs/attendance-case-study.md](docs/attendance-case-study.md) and the [code sample](samples/).
-- **Privacy by design.** Foreground GPS only, one read per tap, no background tracking, one-time consent notice, and no paid map service: just the phone's GPS and OpenStreetMap links.
-- **Honest limits documented.** Payment gateways and an SMS provider are not wired yet (cash on delivery works today). Everything that is not finished is written down.
-
-## Business rules (owner-decided)
-
-- Revenue = product sales plus approved final service charge. Delivery fee is not revenue.
-- Profit = revenue minus cost of goods minus approved expenses.
-- Stock is deducted and loyalty points are awarded when an order is **delivered**.
-- 1 loyalty point per Rs 100. One review per customer per delivered product.
-- Branch leaders cannot create or edit products (admin only).
-
-Details: [docs/business-rules.md](docs/business-rules.md).
+- **Security.** Every table has row-level security. Sensitive actions are SQL functions that check the caller's role on the server, so the apps never write protected data directly. See [docs/security-model.md](docs/security-model.md).
+- **Safe database changes.** 130+ migrations, each with a verify script that rolls itself back and must print `RESULT: ALL PASS`.
+- **Tested business logic.** Money, points, order status, attendance and permissions are small pure functions (2,400+ automated tests). Rules: [docs/business-rules.md](docs/business-rules.md).
+- **Bad networks.** An offline queue replays attendance taps in order, once, and only for the person who made them. See the [case study](docs/attendance-case-study.md) and the [code sample](samples/).
+- **Known limits.** Payment gateways and an SMS provider are not connected yet (cash on delivery works today).
 
 ## For hiring managers
 
-I own this product from idea to release: what it must do, how it should behave, how it is verified and how it ships. It shows:
+I built and own this product from idea to release: the requirements, the behaviour, how it is verified and how it ships. It shows product thinking (five roles, real shop workflows), a full stack I can direct and review (mobile, web admin, Postgres with row-level security), and quality discipline (tests, strict types, CI, verified migrations).
 
-- Product thinking: five roles, real shop workflows and clear, owner-style business rules
-- A full stack I can direct and review: mobile, web admin, Postgres with row-level security
-- Quality discipline: automated tests, strict type checks, CI, and database changes that must pass verify scripts before release
-- Practical features such as offline behaviour and GPS with privacy in mind
-
-I am open to remote roles and agency work. A guided walkthrough of the private code is available on request.
+I am open to remote roles and agency work. A walkthrough of the private code is available on request.
 
 ## For shop owners and businesses
 
-If you run several branches that sell and repair devices (mobile, laptop, CCTV, accessories), this platform can be white-labelled with your name, colours and currency, set up on your own backend, and extended for your workflow. I offer licensing, setup and customisation. Contact me for a live demo.
+If you run several branches that sell and repair devices (mobile, laptop, CCTV, accessories), this platform can be white-labelled with your name, colours and currency and set up on your own backend. I offer licensing, setup and customisation. Contact me for a live demo.
 
 ## Contact
 
